@@ -2,6 +2,7 @@
 // One version of /nhs-data-strategy, from src/content/strategy. Rendered at
 // /nhs-data-strategy/vN/, and at /nhs-data-strategy/ for the latest.
 import Layout from '../layouts/2025.astro'
+import Arrow from './Arrow.astro'
 import Related from '../pages/nhs-data-strategy/_related.mdx'
 import MarkdownIt from 'markdown-it'
 import { render } from 'astro:content'
@@ -27,7 +28,7 @@ const frontmatter = {
 ---
 <Layout frontmatter={frontmatter}>
   {!isLatest && (
-    <p class="version-note">You're reading {label(entry)}, from {shortDate(entry.data.publishDate)}. <a href="/nhs-data-strategy/">The latest is {label(latest)} →</a></p>
+    <p class="version-note">You're reading {label(entry)}, from {shortDate(entry.data.publishDate)}. <a href="/nhs-data-strategy/">The latest is {label(latest)} <Arrow /></a></p>
   )}
 
   <Content />

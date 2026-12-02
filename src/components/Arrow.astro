@@ -1,0 +1,19 @@
+---
+// A drawn arrow for links like "Read more", the same as the NHS App map's
+// info box: the → character sits small and low in some phone fonts, and
+// isn't in our copy of Inter. Hidden from screen readers, as the link's
+// text already says where it goes.
+---
+<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
+
+<style>
+  .arrow {
+    display: inline-block;
+  }
+  svg {
+    display: block;
+    width: 0.85em;
+    height: 0.85em;
+    transform: translateY(0.05em);
+  }
+</style>

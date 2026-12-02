@@ -73,41 +73,159 @@ body {
 }
 
 /* Charter, hosted here so the serif is the same on every device (Android
-   has no Charter of its own). Bitstream's licence: fonts/charter/LICENSE.txt */
+   has no Charter of its own). Macs, iPhones and iPads come with Charter, and
+   theirs lays out line for line the same as ours, so they use it and
+   download nothing, and their text doesn't jump when the font arrives.
+   Bitstream's licence: fonts/charter/LICENSE.txt */
 @font-face {
   font-family: "Charter";
-  src: url("fonts/charter/charter_regular.woff2") format("woff2");
+  src: local("Charter Roman"), local("Charter-Roman"),
+    url("fonts/charter/charter_regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Charter";
-  src: url("fonts/charter/charter_italic.woff2") format("woff2");
+  src: local("Charter Italic"), local("Charter-Italic"),
+    url("fonts/charter/charter_italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Charter";
-  src: url("fonts/charter/charter_bold.woff2") format("woff2");
+  src: local("Charter Bold"), local("Charter-Bold"),
+    url("fonts/charter/charter_bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: "Charter";
-  src: url("fonts/charter/charter_bold_italic.woff2") format("woff2");
+  src: local("Charter Bold Italic"), local("Charter-BoldItalic"),
+    url("fonts/charter/charter_bold_italic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 
+/* Courier Prime Sans, by Quote-Unquote Apps, under the SIL Open Font
+   Licence: fonts/courier-prime-sans/LICENSE.md. The regular is Font
+   Squirrel's web cut; the bold is the release's TTF in WOFF2, unchanged. */
 @font-face {
   font-family: "courier_prime_sans";
-  src: url("courier_prime_sans-webfont.woff2") format("woff2");
-  font-weight: normal;
+  src: url("fonts/courier-prime-sans/courier_prime_sans_regular.woff2") format("woff2");
+  font-weight: 400;
   font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "courier_prime_sans";
+  src: url("fonts/courier-prime-sans/courier_prime_sans_bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Stand-ins while Inter and Charter load: Arial and Georgia, resized so a
+   line of them is as long as a line of the real font. Text then wraps the
+   same before and after the font arrives, rather than jumping. The sizes
+   come from measuring each font across the site's own prose, at the sizes
+   and weights it's set in; Inter's semibold is about as wide as Arial
+   Bold, so each weight gets its own. Re-measure if the fonts change.
+   Where Arial or Georgia isn't installed (Android), these are skipped and
+   the next font in the stack stands in, as before. They cover the Latin
+   characters Inter's file does, so a character neither font has, like →,
+   still comes from the system font rather than a resized Arial or
+   Georgia. */
+@font-face { /* body text, 400 */
+  font-family: "Inter fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 100 450;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 105.32%;
+  ascent-override: 91.98%;
+  descent-override: 22.90%;
+  line-gap-override: 0.00%;
+}
+@font-face { /* links, 500 */
+  font-family: "Inter fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 451 550;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 106.53%;
+  ascent-override: 90.94%;
+  descent-override: 22.64%;
+  line-gap-override: 0.00%;
+}
+@font-face { /* bold, 600 */
+  font-family: "Inter fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 551 650;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 99.96%;
+  ascent-override: 96.91%;
+  descent-override: 24.13%;
+  line-gap-override: 0.00%;
+}
+@font-face { /* headings, 700 and 800 */
+  font-family: "Inter fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 651 900;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 98.67%;
+  ascent-override: 98.18%;
+  descent-override: 24.45%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Charter fallback";
+  src: local("Georgia");
+  font-weight: 400;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 99.26%;
+  ascent-override: 98.73%;
+  descent-override: 23.78%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Charter fallback";
+  src: local("Georgia Italic"), local("Georgia-Italic");
+  font-weight: 400;
+  font-style: italic;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 93.58%;
+  ascent-override: 104.72%;
+  descent-override: 25.22%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Charter fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  font-weight: 700;
+  font-style: normal;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 90.92%;
+  ascent-override: 107.79%;
+  descent-override: 25.96%;
+  line-gap-override: 0.00%;
+}
+@font-face {
+  font-family: "Charter fallback";
+  src: local("Georgia Bold Italic"), local("Georgia-BoldItalic");
+  font-weight: 700;
+  font-style: italic;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  size-adjust: 87.45%;
+  ascent-override: 112.06%;
+  descent-override: 26.99%;
+  line-gap-override: 0.00%;
 }
 
 .inter-base {
