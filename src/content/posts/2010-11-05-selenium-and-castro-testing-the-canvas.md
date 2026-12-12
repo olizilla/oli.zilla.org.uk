@@ -40,7 +40,7 @@ c.publishToStakeholders()  // ! tweet(), youtube(),
 
 "Wouldn't it be cool if you could motorise all the pins in a Pin Art box"
 
-<img src="https://i.ytimg.com/vi/KHKQEzVy3Ro/maxresdefault.jpg" title="Time for tea" alt="Time for tea"/>
+<img src="/res/img/posts/2010-11-05-selenium-and-castro-testing-the-canvas.jpg" title="Time for tea" alt="Time for tea"/>
 
 [pinthing.com][4] provides our example of the untestable web app. The bulk of the UI is created in a new fangled html5 canvas element using three.js to draw 3d pins on to it. The pins are arranged in a grid and can be given commands to raise and lower them independently to form patterns and glyphs.
 

@@ -11,8 +11,10 @@ atUri: "at://did:plc:2ngsl5btroik454wzz7vpbzq/site.standard.document/3mn6cg74342
 
 > Any convention is better than no convention…
 
-<iframe class="aspect-video" width="640" height="360" src="http://www.youtube.com/embed/UlMpIHH1K5s" frameborder="0">
-</iframe>
+<figure>
+<a href="https://www.youtube.com/watch?v=UlMpIHH1K5s"><img src="/res/img/posts/2012-05-28-conventions-vs-craftsmanship-and-getting-things-done-talk.jpg" width="1280" height="720" style="margin:0" alt="Yehuda Katz at the RailsConf 2012 lectern, beside a slide of a supermarket shelf packed with near-identical tubes of toothpaste"></a>
+<figcaption><a href="https://www.youtube.com/watch?v=UlMpIHH1K5s">Rails: The Next Five Years</a>, Yehuda Katz at RailsConf 2012 (YouTube)</figcaption>
+</figure>
 
 Using a convention is preferable to individual problem solving. Conventions free the developer from having to make "trivial choices". When we use conventions, dull integration boilerplate code gets pushed into re-useable libraries, while the individual craftsman pushes the burden of their solutions onto the next layer.
 
@@ -40,7 +42,7 @@ Software development loves a benevolent dictator. And he has a point. It's hard 
 
 > …just because you are capable of building a bikeshed does not mean you should stop others from building one just because you do not like the color they plan to paint it.
 
-<img title="WAT?" src="http://disgrasian.com/wp-content/uploads/2010/04/4469688926_dba43051c2.jpg" />
+<img title="WAT?" src="/res/img/posts/2012-05-28-conventions-vs-craftsmanship-and-getting-things-done.jpg" />
 
 More charitably, it's a good example of [do-ocracy][2], a terribly named but effective approach to group organisation, which I formulate as:
 

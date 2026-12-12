@@ -94,7 +94,7 @@ Go install!
 
 Love, git init your brains out and have git babies. See below:
 
-<img src="http://joemaller.com/wordpress/wp-content/uploads/2008/11/hub-prime2.jpg" title="git babies" />
+<img src="/res/img/posts/2010-12-07-installing-git-on-debian-lenny.jpg" title="git babies" />
 
 Now I can get on with that web focused git workflow. If you are wondering how to make git do all your work for you then I  highly recommend Mr joemaller's [article][workflow] on the subject.
 
